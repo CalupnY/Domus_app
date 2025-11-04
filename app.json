@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Domus",
+    "slug": "domus",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/domus_logo.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/domus_logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#2c3e50"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.calupny.domus"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/domus_logo.png",
+        "backgroundColor": "#2c3e50"
+      },
+      "package": "com.calupny.domus",
+      "edgeToEdgeEnabled": true,
+      "permissions": []
+    },
+    "web": {
+      "favicon": "./assets/domus_logo.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id"
+      }
+    }
+  }
+}
