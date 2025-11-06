@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import YoutubePlayer from 'react-native-youtube-iframe';
 
 export default function AreaPage({ route }) {
   const { areaId, title, icon } = route.params;
+  const [playing, setPlaying] = useState(false);
 
   const areaData = {
     cocina: {
@@ -126,9 +128,17 @@ export default function AreaPage({ route }) {
 
       <View style={styles.videoSection}>
         <Text style={styles.sectionTitle}>Tutoriales en Video</Text>
-        <View style={styles.videoPlaceholder}>
-          <Text style={styles.placeholderText}>Próximamente: Tutoriales en video</Text>
+        <View style={styles.videoContainer}>
+          <YoutubePlayer
+            height={200}
+            play={playing}
+            videoId="k01tJ1_yllM"
+            onChangeState={state => setPlaying(state === 'playing')}
+          />
         </View>
+        <Text style={styles.videoDescription}>
+          Tutorial de ejemplo: Técnicas básicas para el mantenimiento del hogar
+        </Text>
       </View>
     </ScrollView>
   );
@@ -191,14 +201,21 @@ const styles = StyleSheet.create({
     padding: 20,
     paddingBottom: 40,
   },
-  videoPlaceholder: {
-    backgroundColor: '#ecf0f1',
-    padding: 40,
+  videoContainer: {
+    backgroundColor: '#fff',
     borderRadius: 10,
-    alignItems: 'center',
+    overflow: 'hidden',
+    marginBottom: 15,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
-  placeholderText: {
-    fontSize: 16,
+  videoDescription: {
+    fontSize: 14,
     color: '#7f8c8d',
+    textAlign: 'center',
+    fontStyle: 'italic',
   },
 });
